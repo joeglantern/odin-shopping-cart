@@ -6,10 +6,12 @@ const today = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short',
 
 // The cart drawn as a till receipt. On the home page it is read-only.
 const Receipt = ({ lines, count, readOnly = false, onChange, onRemove }) => (
+  // The shadow sits on a wrapper: clip-path on the paper would cut it off.
+  <div className={styles.paper}>
   <section className={styles.receipt} aria-label="Receipt">
     <div className={styles.head}>
       <b>THE TILL</b>
-      <span>{today.format(new Date())} · practice shop</span>
+      <span>{today.format(new Date())}</span>
     </div>
     {lines.length === 0 ? (
       <p className={styles.blank}>Nothing on the receipt yet</p>
@@ -69,6 +71,7 @@ const Receipt = ({ lines, count, readOnly = false, onChange, onRemove }) => (
       {count} {count === 1 ? 'item' : 'items'} · no checkout here
     </p>
   </section>
+  </div>
 );
 
 export default Receipt;

@@ -3,11 +3,15 @@
   aspect-ratio: 1 / 1; background: var(--ground); border-radius: 12px; overflow: hidden;
   display: flex; align-items: center; justify-content: center; padding: 14%;
 }
-.pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
-.letter { font: 700 56px/1 var(--ui); color: #9a9da1; }
+.pic { position: relative; }
+.pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; opacity: 1; transition: opacity 200ms ease-out; }
+.loading { background: #eceef0; }
+.loading img { opacity: 0; }
+.failed { background: var(--ground); flex-direction: column; gap: 6px; }
+.nopic { font-size: 13px; color: var(--soft); }
+.letter { font: 700 56px/1 var(--ui); color: #66696d; }
 .title {
-  font-size: 16px; font-weight: 500; line-height: 1.3; margin: 0; min-height: 2.6em;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  flex: 1; font-size: 16px; font-weight: 500; line-height: 1.3; margin: 0; overflow-wrap: anywhere;
 }
 .price { font: 600 17px/1 var(--mono); }
 .row { display: flex; gap: 8px; align-items: center; }
@@ -18,13 +22,14 @@
 .qty[aria-invalid='true'] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
 .problem { margin: -4px 0 0; min-height: 1.3em; font-size: 14px; color: var(--bad); }
 .add {
-  margin-top: auto; height: 44px; border: 0; border-radius: 10px; background: var(--accent);
-  color: #fff; font: 600 16px/1 var(--ui); cursor: pointer;
+  height: 44px; border: 0; border-radius: 10px; background: #fff;
+  color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); font: 600 16px/1 var(--ui); cursor: pointer;
   transition: transform 120ms cubic-bezier(.2,.8,.2,1);
 }
 .add:active:not(:disabled) { transform: scale(.97); }
-.add:disabled { background: var(--line); color: #555; cursor: default; }
-.done { background: #fff; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.add:hover:not(:disabled) { background: #eef2fd; }
+.add:disabled { background: var(--line); color: #555; box-shadow: none; cursor: default; }
+.done, .done:hover:not(:disabled) { background: var(--accent); color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .add:active:not(:disabled) { transform: none; }
 }

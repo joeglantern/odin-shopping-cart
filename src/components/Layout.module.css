@@ -1,5 +1,5 @@
 .page { min-height: 100vh; }
-.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 10px 14px; border-radius: 8px; z-index: 2; }
+.skip { position: absolute; left: 16px; top: -60px; background: var(--ink); color: #fff; padding: 0 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 8px; z-index: 2; }
 .skip:focus { top: 12px; }
 .bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

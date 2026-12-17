@@ -48,7 +48,7 @@ const Shop = () => {
     (product, qty) => {
       cart.add(product, qty);
       const after = cart.count + qty;
-      setSaid(`${qty} ${product.title} added. The cart has ${after} ${after === 1 ? 'item' : 'items'}.`);
+      setSaid(`${qty} × ${product.title} added. Cart: ${after} ${after === 1 ? 'item' : 'items'}.`);
     },
     [cart],
   );

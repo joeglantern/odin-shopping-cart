@@ -71,7 +71,7 @@ describe('shop', () => {
     await user.click(within(jacket).getByRole('button', { name: 'Add to cart' }));
 
     expect(cartLink()).toHaveAccessibleName('Cart, 3 items');
-    expect(screen.getByRole('status')).toHaveTextContent('3 Cotton Jacket added. The cart has 3 items.');
+    expect(screen.getByRole('status')).toHaveTextContent('3 × Cotton Jacket added. Cart: 3 items.');
     expect(within(jacket).getByRole('button', { name: 'Added 3' })).toBeInTheDocument();
     expect(box).toHaveValue('1');
   });
@@ -100,9 +100,10 @@ describe('shop', () => {
     for (const bad of ['0', '100', 'ab', '']) {
       await user.clear(box);
       if (bad) await user.type(box, bad);
-      expect(within(bag).getByText('Type a number from 1 to 99.')).toBeInTheDocument();
+      expect(within(bag).getByText('Type 1 to 99.')).toBeInTheDocument();
       expect(within(bag).getByRole('button', { name: 'Add to cart' })).toBeDisabled();
       expect(box).toHaveAttribute('aria-invalid', 'true');
+      expect(within(bag).getByRole('button', { name: 'One fewer' })).toBeDisabled();
     }
     expect(cartLink()).toHaveAccessibleName('Cart');
   });
@@ -167,13 +168,24 @@ describe('shop', () => {
     }
   });
 
+  it('tells a loading picture, a loaded one and a failed one apart', async () => {
+    renderAt('/shop');
+    const bag = await card('Fjallraven Backpack');
+    const tile = bag.querySelector('[data-picture]');
+    expect(tile).toHaveAttribute('data-picture', 'loading');
+    await act(async () => bag.querySelector('img').dispatchEvent(new Event('load')));
+    expect(tile).toHaveAttribute('data-picture', 'loaded');
+  });
+
   it('shows the first letter when a picture fails', async () => {
     renderAt('/shop');
     const bag = await card('Fjallraven Backpack');
+    expect(within(bag).queryByText('No picture')).not.toBeInTheDocument();
     const img = bag.querySelector('img');
     await act(async () => img.dispatchEvent(new Event('error')));
     expect(bag.querySelector('img')).toBeNull();
     expect(within(bag).getByText('F')).toBeInTheDocument();
+    expect(within(bag).getByText('No picture')).toBeInTheDocument();
   });
 
   it('can be used by keyboard alone', async () => {
