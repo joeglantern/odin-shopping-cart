@@ -6,7 +6,10 @@
 .pic { position: relative; }
 .pic img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; opacity: 1; transition: opacity 200ms ease-out; }
 .loading { background: #eceef0; }
-.loading img { opacity: 0; }
+.loading img { opacity: 0; position: absolute; inset: 14%; width: 72%; height: 72%; }
+.waiting { color: #b9bcc0; display: flex; }
+.waiting svg { width: 40px; height: 40px; }
+.waiting svg path:last-child { stroke: #b9bcc0; }
 .failed { background: var(--ground); flex-direction: column; gap: 6px; }
 .nopic { font-size: 13px; color: var(--soft); }
 .letter { font: 700 56px/1 var(--ui); color: #66696d; }

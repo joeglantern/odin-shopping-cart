@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { formatCents } from '../lib/money';
 import { MAX_QTY, parseQty } from '../lib/cart';
+import Logo from './Logo';
 import styles from './ProductCard.module.css';
 
 const ProductCard = ({ product, inCart, onAdd }) => {
@@ -53,6 +54,11 @@ const ProductCard = ({ product, inCart, onAdd }) => {
           />
         )}
         {pic === 'failed' && <span className={styles.nopic}>No picture</span>}
+        {pic === 'loading' && (
+          <span className={styles.waiting} aria-hidden="true">
+            <Logo />
+          </span>
+        )}
       </div>
       <h2 id={`${id}-t`} className={styles.title}>{product.title}</h2>
       <span className={styles.price}>{formatCents(product.price)}</span>
