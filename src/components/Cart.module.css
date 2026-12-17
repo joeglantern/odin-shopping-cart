@@ -1,0 +1,13 @@
+.cart { display: grid; grid-template-columns: 440px 1fr; gap: 56px; align-items: start; }
+.cart > div:last-child { order: 0; }
+.status { min-height: 1.45em; color: var(--soft); margin: 10px 0 16px; }
+.lede { font-size: 18px; color: var(--soft); margin: 0 0 20px; }
+.undo {
+  height: 44px; padding: 0 6px; background: none; border: 0; border-radius: 8px;
+  font: 600 16px/1 var(--ui); color: var(--accent); cursor: pointer;
+}
+.undo:hover { background: var(--ground); }
+@media (max-width: 900px) {
+  .cart { grid-template-columns: 1fr; gap: 20px; }
+  .cart > div:last-child { order: -1; }
+}

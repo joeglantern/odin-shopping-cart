@@ -1,0 +1,7 @@
+.home { display: grid; grid-template-columns: 1fr 440px; gap: 56px; align-items: start; }
+.lede { font-size: 18px; color: var(--soft); max-width: 600px; margin: 10px 0 24px; }
+.lost { max-width: 640px; margin: 0 auto; padding: 64px 24px; }
+.lost p { color: var(--soft); margin: 10px 0 24px; }
+@media (max-width: 900px) {
+  .home { grid-template-columns: 1fr; gap: 32px; }
+}
