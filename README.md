@@ -9,7 +9,7 @@ The Odin Project, React, project "Shopping Cart". A practice shop whose cart is 
 - A slow API gets a note after 4 seconds and a clear failure after 10; a failed or junk answer shows "The Fake Store did not answer. Your cart is kept." with Try again. Products with a bad id, price or picture host are dropped, and a picture that fails shows the first letter.
 - Styled with CSS Modules, as the course recommends. The build adds a Content-Security-Policy that allows only fakestoreapi.com for data and pictures.
 
-Not published: the course asks for a deploy, which needs the owner's go-ahead. On Cloudflare Pages it would work as is; on Netlify it needs `public/_redirects` with `/* /index.html 200`.
+Live at https://joeglantern.github.io/odin-shopping-cart/ (GitHub Pages, `gh-pages` branch). The build copies `index.html` to `404.html`, so a direct visit to `/odin-shopping-cart/shop` or a reload on the cart still draws the right page. Visits are counted with Cloudflare Web Analytics.
 
 ```
 npm ci --ignore-scripts
